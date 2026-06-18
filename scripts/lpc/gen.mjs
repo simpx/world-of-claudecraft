@@ -24,6 +24,8 @@ const C = {
   bone: '#efe6cf', boned: '#b9ad8f',
   fang: '#fff', eye: '#1a1a1a', fire: '#ff7a18', fire2: '#ffcf3a',
   fur: '#6b6f78', fur2: '#494d55', purp: '#7b3fb0', shadow: '#00000022',
+  pink: '#e6cfd6', pink2: '#c79aa8', white: '#eef0f4', whited: '#c2c8d4',
+  fel: '#7ef542', felq: '#3aa018', teal: '#2aa39a', orange: '#d9772a', orange2: '#a8551a',
 };
 
 // Draw from a string grid: rows of 16 chars, each char keys into a map.
@@ -63,6 +65,49 @@ const rogue = [
   '.....D..D.....','.....D..D.....','....DD..DD....','...DD....DD...',
 ].map(r=>r.padEnd(16,'.'));
 const rMap={L:C.leaf2,h:C.leaf3,s:C.brown,X:C.skin,g:C.brown2,D:C.leaf,b:C.gold,d:C.iron,'.':null};
+
+const paladin = [ // holy plate + libram glow
+  '......PPPP......','.....PppppP.....','.....PpXXpP.....','.....PppppP.....',
+  '......IIII......','....IiGGGGiI....','...IiGPPPPGiI...','...iPPPPPPPPi...',
+  '...iPPGGGGPPi...','...iPP**PPi....','..g.iPPPPi.g...','..g..IIII..g...',
+  '.....I..I.....','.....I..I.....','....II..II....','...II....II...',
+].map(r=>r.padEnd(16,'.'));
+const palMap={P:C.pink,p:C.pink2,X:C.skin,I:C.steeld,i:C.steel2,G:C.gold,'*':C.gold2,g:C.gold,'.':null};
+
+const hunter = [ // ranger w/ bow strung over shoulder
+  'b.....LLLL......','b....LhhhhL.....','b....hsXXsh.....','b....hsXXsh.....','b.....hhhh......',
+  'b...LLLLLLLL....','B..LggDDDDggL...','B..gDDDDDDDDg...','b..gDDDDDDDDg...','b..gbbDDbbDDg...',
+  'b..LgDDDDgL....','b...LL.DD.LL....','b....D..D.....','.....D..D.....','....DD..DD....','...DD....DD...',
+].map(r=>r.padEnd(16,'.'));
+const huntMap={L:C.leaf3,h:C.leaf2,s:C.brown,X:C.skin,g:C.brown2,D:C.leaf,b:C.brown,B:C.gold,'.':null};
+
+const priest = [ // white/gold robe
+  '......WWWW......','.....WwwwwW.....','.....wsXXsw.....','.....wsXXsw.....','......wwww......',
+  '....G.WWWW.G...','...GWWWWWWWWG...','..GWWWWWWWWWWG..','..WWWGGGGGWWW...','..WWW*GG*WWW....',
+  '...WWWWWWWW....','....WWWWWW.....','.....W..W.....','.....W..W.....','....WW..WW....','...WW....WW...',
+].map(r=>r.padEnd(16,'.'));
+const prMap={W:C.white,w:C.whited,s:C.brown,X:C.skin,G:C.gold,'*':C.gold2,'.':null};
+
+const shaman = [ // blue mail + totem feathers
+  '....f.SSSS......','...f.SssssS.....','..f..SsXXsS.....','.....SssssS.....','......SSSS......',
+  '....bBBBBBBb....','...bBBBBBBBBb...','..bBBBttBBBBb..','..bBBttttBBb...','..bBBttBBb.f...',
+  '...bBBBBb..f...','....BBBB...f...','....B..B......','....B..B......','...BB..BB....','..BB....BB...',
+].map(r=>r.padEnd(16,'.'));
+const shMap={S:C.steel,s:C.steel2,X:C.skin,B:C.blue,b:C.blue2,t:C.teal,f:C.gold,'.':null};
+
+const warlock = [ // dark robe + fel glow
+  '.......C........','......CcC.......','.....CcccC......','.....cXXc.......','......CC........',
+  '.....FCCCCF.....','...FCCCCCCCCF...','..FCCCffCCCCF..','..CCCfFFfCCC...','..CCCffffCCC...',
+  '...CCCCCCCC.f..','....CCCCCC..f..','.....C..C.....','.....C..C.....','....CC..CC....','...CC....CC...',
+].map(r=>r.padEnd(16,'.'));
+const wlMap={C:C.cloth2,c:C.cloth,X:C.skin,F:C.felq,f:C.fel,'.':null};
+
+const druid = [ // earth-orange leaf robe + antlers
+  'B.....OOOO.....B','.B...OooooO...B.','..B..OoXXoO..B..','.....OooooO.....','......OOOO......',
+  '....LOOOOOOLl...','...LOOOOOOOOL...','..LOOLLLLOOOL..','..OOLgggLOOO...','..OOLLLLLOOO...',
+  '...OOOOOOOO....','....OOOOOO.....','.....O..O.....','.....O..O.....','....OO..OO....','...OO....OO...',
+].map(r=>r.padEnd(16,'.'));
+const drMap={O:C.orange,o:C.orange2,X:C.skin,L:C.leaf,l:C.leaf2,g:C.gold,B:C.bone,'.':null};
 
 // ── Weapons ───────────────────────────────────────────────────────────────
 const sword = [
@@ -114,25 +159,25 @@ const demon = [ // Fire Demon (warlock imp)
 ].map(r=>r.padEnd(16,'.'));
 const dmMap={H:C.red2,r:C.red,E:C.gold,F:C.fire,f:C.fire2,'.':null};
 
-const items = [
-  ['Warrior',  warrior, wMap],['Mage',   mage,  mMap],['Rogue', rogue, rMap],
-  ['Worn Shortsword', sword, swMap],['Gnarled Staff', staff, stMap],['Rusty Dagger', dagger, dgMap],
-  ['Forest Wolf', wolf, wfMap],['Webwood Lurker', spider, spMap],['Fire Demon', demon, dmMap],
-];
+function grid(file, rows, cols, label){
+  const CELL=GRID*PX, GAP=40, LBL=26;
+  const cw=CELL+GAP, ch=CELL+GAP+LBL, n=rows.length, nr=Math.ceil(n/cols);
+  const W=cols*cw+GAP, H=nr*ch+GAP+LBL;
+  let body=`<rect width="${W}" height="${H}" fill="#1b2230"/>`;
+  body+=`<text x="${GAP}" y="${GAP+8}" fill="#e7c14b" font-family="monospace" font-size="15" font-weight="bold">${label}</text>`;
+  rows.forEach(([name,grd,map],i)=>{const c=i%cols,r=Math.floor(i/cols);
+    const ox=GAP+c*cw, oy=GAP+LBL+r*ch;
+    body+=`<rect x="${ox-6}" y="${oy-6}" width="${CELL+12}" height="${CELL+12}" fill="#0f1420" rx="6"/>`;
+    body+=spriteSVG(grd,map,ox,oy);
+    body+=`<text x="${ox+CELL/2}" y="${oy+CELL+20}" fill="#cfd6e2" font-family="monospace" font-size="15" text-anchor="middle">${name}</text>`;});
+  writeFileSync(file,`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${body}</svg>`);
+  console.log('wrote '+file+' ('+W+'x'+H+')');
+}
 
-const COLS=3, CELL=GRID*PX, GAP=40, LBL=26;
-const cw=CELL+GAP, ch=CELL+GAP+LBL;
-const W=COLS*cw+GAP, H=3*ch+GAP+LBL;
-let body=`<rect width="${W}" height="${H}" fill="#1b2230"/>`;
-const sect=['HEROES','WEAPONS','MONSTERS'];
-items.forEach(([name,rows,map],i)=>{
-  const col=i%COLS, r=Math.floor(i/COLS);
-  const ox=GAP+col*cw, oy=GAP+LBL+r*ch;
-  body+=`<rect x="${ox-6}" y="${oy-6}" width="${CELL+12}" height="${CELL+12}" fill="#0f1420" rx="6"/>`;
-  body+=spriteSVG(rows,map,ox,oy);
-  body+=`<text x="${ox+CELL/2}" y="${oy+CELL+20}" fill="#cfd6e2" font-family="monospace" font-size="15" text-anchor="middle">${name}</text>`;
-  if(col===0) body+=`<text x="${GAP}" y="${oy-12}" fill="#e7c14b" font-family="monospace" font-size="13" font-weight="bold">${sect[r]}</text>`;
-});
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${body}</svg>`;
-writeFileSync('out/lpc_showcase.svg', svg);
-console.log('wrote out/lpc_showcase.svg ('+W+'x'+H+')');
+const heroes=[['Warrior',warrior,wMap],['Mage',mage,mMap],['Rogue',rogue,rMap],
+  ['Paladin',paladin,palMap],['Hunter',hunter,huntMap],['Priest',priest,prMap],
+  ['Shaman',shaman,shMap],['Warlock',warlock,wlMap],['Druid',druid,drMap]];
+const mix=[...heroes.slice(0,3),['Worn Shortsword',sword,swMap],['Gnarled Staff',staff,stMap],
+  ['Rusty Dagger',dagger,dgMap],['Forest Wolf',wolf,wfMap],['Webwood Lurker',spider,spMap],['Fire Demon',demon,dmMap]];
+grid('out/lpc_showcase.svg', mix, 3, 'WORLD OF CLAUDECRAFT — LPC SPRITES');
+grid('out/lpc_classes.svg', heroes, 3, 'WORLD OF CLAUDECRAFT — 9 CLASSES');
